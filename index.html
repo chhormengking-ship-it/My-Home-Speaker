@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProSound Audio Store - ហាងលក់ Speaker & ឧបករណ៍សំឡេង</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kantumruy Pro (Khmer) & Inter (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Kantumruy Pro"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        audio: {
+                            dark: '#0f172a',
+                            accent: '#f59e0b',
+                            accentHover: '#d97706',
+                            cyan: '#06b6d4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        input[type="range"] {
+            accent-color: #f59e0b;
+        }
+        .product-card-img {
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover .product-card-img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Main Navigation Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 py-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-900/40 text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-lg sm:text-xl leading-none tracking-tight text-white group-hover:text-amber-400 transition-colors">
+                            ProSound <span class="text-amber-400">Audio Store</span>
+                        </div>
+                        <div class="text-[11px] text-slate-400 font-medium tracking-wide mt-0.5">ហាងលក់ Speaker &amp; ឧបករណ៍សំឡេង</div>
+                    </div>
+                </a>
+
+                <!-- Live Search Bar -->
+                <div class="order-3 lg:order-2 w-full lg:w-80 xl:w-96">
+                    <div class="relative">
+                        <input id="searchInput" type="text" placeholder="ស្វែងរក Speaker, ម៉ាក, ប្រភេទ ឬ Watt..." 
+                               class="w-full bg-slate-800/90 text-white placeholder-slate-400 text-sm rounded-xl pl-10 pr-4 py-2.5 border border-slate-700 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 transition-all">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Management Action Buttons -->
+                <div class="order-2 lg:order-3 flex items-center gap-2 sm:gap-2.5">
+                    <button id="openAddCategoryBtn" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 px-3 py-2 rounded-xl font-semibold text-xs sm:text-sm transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                        <span class="hidden sm:inline">បន្ថែមប្រភេទ</span>
+                        <span class="sm:hidden">ប្រភេទ</span>
+                    </button>
+
+                    <button id="openAddProductBtn" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 px-3 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-md shadow-amber-900/30 transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                        <span class="hidden sm:inline">បន្ថែមផលិតផលថ្មី</span>
+                        <span class="sm:hidden">ផលិតផល</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Category Navigation Bar -->
+            <nav id="topCategoryNav" class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center gap-2 overflow-x-auto text-xs sm:text-sm font-semibold whitespace-nowrap pb-1">
+                <!-- Populated dynamically via JS -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
+        
+        <!-- Banner / Page Header -->
+        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-48 h-48 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="relative z-10">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full mb-2">
+                    🎧 ប្រព័ន្ធគ្រប់គ្រងហាង Speaker &amp; Audio
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold">
+                    ស្វាគមន៍មកកាន់ <span class="text-amber-400">ProSound Audio</span>
+                </h1>
+                <p class="text-sm text-slate-300 mt-1">
+                    អ្នកអាចបន្ថែមប្រភេទ Speaker ថ្មីៗ និងបញ្ចូលផលិតផលព្រមទាំងរូបភាព និងព័ត៌មានលម្អិតបានដោយខ្លួនឯង។
+                </p>
+            </div>
+            <div class="relative z-10 flex items-center gap-2.5">
+                <button id="mobileFilterBtn" class="lg:hidden flex items-center gap-1.5 bg-slate-700 hover:bg-slate-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                    តម្រង
+                </button>
+                <div class="bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-2 text-center">
+                    <div class="text-xs text-slate-400">ផលិតផលសរុប</div>
+                    <div id="totalProductsStat" class="text-xl font-extrabold text-amber-400">0</div>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-2 text-center">
+                    <div class="text-xs text-slate-400">ប្រភេទសរុប</div>
+                    <div id="totalCategoriesStat" class="text-xl font-extrabold text-cyan-400">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-6 items-start">
+            
+            <!-- Left Sidebar Filters -->
+            <aside id="filterSidebar" class="hidden lg:block w-full lg:w-72 shrink-0 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 lg:sticky lg:top-32">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                    <h2 class="font-bold text-slate-900 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        តម្រងស្វែងរក (Filters)
+                    </h2>
+                    <button id="closeMobileFilter" class="lg:hidden text-slate-400 hover:text-slate-700 p-1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Dynamic Category List in Sidebar -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-sm font-bold text-slate-800">ប្រភេទ (Categories)</h3>
+                        <button onclick="openAddCategoryModal()" class="text-xs font-bold text-amber-600 hover:text-amber-700">+ ថ្មី</button>
+                    </div>
+                    <div id="sidebarCategoryList" class="space-y-1.5 text-sm">
+                        <!-- Dynamically rendered -->
+                    </div>
+                </div>
+
+                <!-- Dynamic Brand Checkboxes -->
+                <div class="mb-6 pt-4 border-t border-slate-100">
+                    <h3 class="text-sm font-bold text-slate-800 mb-3">ម៉ាក (Brands)</h3>
+                    <div class="space-y-2 text-sm max-h-48 overflow-y-auto pr-1" id="brandFilters">
+                        <!-- Dynamically rendered -->
+                    </div>
+                </div>
+
+                <!-- Price Range Slider -->
+                <div class="mb-6 pt-4 border-t border-slate-100">
+                    <h3 class="text-sm font-bold text-slate-800 mb-3">កម្រិតតម្លៃ (Price Range)</h3>
+                    <input id="priceRange" type="range" min="0" max="2000" step="20" value="2000" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer">
+                    <div class="flex justify-between items-center mt-2.5 text-xs font-semibold">
+                        <span class="bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">$0</span>
+                        <span class="text-slate-400">ដល់</span>
+                        <span id="priceMaxDisplay" class="bg-amber-50 text-amber-700 px-2.5 py-1 rounded-md border border-amber-200">$2,000+</span>
+                    </div>
+                </div>
+
+                <!-- Reset Button -->
+                <button id="resetFiltersBtn" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">
+                    កំណត់តម្រងឡើងវិញ (Reset)
+                </button>
+            </aside>
+
+            <!-- Product Grid Area -->
+            <section class="flex-1 w-full">
+                <!-- Results Count & Sort Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
+                    <p class="text-sm text-slate-600">
+                        បង្ហាញផលិតផល <span id="resultsCount" class="font-bold text-slate-900">0</span> មុខ
+                    </p>
+                    <select id="sortSelect" class="bg-white border border-slate-200 text-slate-700 text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500">
+                        <option value="default">តម្រៀប៖ ថ្មីបំផុត (Newest)</option>
+                        <option value="price-asc">តម្លៃ៖ ទាប ទៅ ខ្ពស់</option>
+                        <option value="price-desc">តម្លៃ៖ ខ្ពស់ ទៅ ទាប</option>
+                        <option value="name-asc">ឈ្មោះ៖ A - Z</option>
+                    </select>
+                </div>
+
+                <!-- Grid Container -->
+                <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                    <!-- Products rendered via JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="hidden bg-white rounded-2xl p-12 text-center border border-slate-200">
+                    <div class="text-4xl mb-3">🔇</div>
+                    <h3 class="text-lg font-bold text-slate-900">រកមិនឃើញ Speaker ទេ!</h3>
+                    <p class="text-sm text-slate-500 mt-1 mb-4">សូមសាកល្បងប្តូរពាក្យស្វែងរក កំណត់តម្រងឡើងវិញ ឬបន្ថែមផលិតផលថ្មី។</p>
+                    <button onclick="openAddProductModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition">
+                        + បន្ថែមផលិតផលថ្មី
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 mt-14 border-t border-slate-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center font-extrabold text-white">🔊</div>
+                <span class="font-bold text-white text-base">ProSound Audio Store</span>
+            </div>
+            <div class="text-xs text-slate-500 text-center">
+                © 2026 ProSound Audio Store. រក្សាសិទ្ធិគ្រប់យ៉ាង។
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button onclick="exportCatalogJson()" class="text-xs bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 px-3 py-1.5 rounded-lg transition">
+                    ⬇ Export JSON
+                </button>
+                <label class="text-xs bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                    ⬆ Import JSON
+                    <input id="importJsonInput" type="file" accept="application/json" class="hidden">
+                </label>
+                <button onclick="resetToEmptyCatalog()" class="text-xs bg-slate-900 hover:bg-rose-900/60 text-slate-300 hover:text-rose-300 border border-slate-700 px-3 py-1.5 rounded-lg transition">
+                    ↺ កំណត់ទៅជាទទេ
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- MODAL 1: ADD MORE CATEGORY (+ បន្ថែមប្រភេទ) -->
+    <!-- ============================================ -->
+    <div id="addCategoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <h3 class="font-bold text-lg flex items-center gap-2">
+                    <span class="text-amber-400">＋</span> បន្ថែមប្រភេទថ្មី (Add Category)
+                </h3>
+                <button onclick="closeAddCategoryModal()" class="text-slate-400 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <form id="addCategoryForm" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">ឈ្មោះប្រភេទថ្មី (Category Name) *</label>
+                    <input id="newCategoryName" type="text" required placeholder="ឧ. Subwoofer, Microphone, Karaoke System..." 
+                           class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">ជ្រើសរើសរូបតំណាង (Icon / Emoji)</label>
+                    <div class="grid grid-cols-6 gap-2" id="emojiPicker">
+                        <button type="button" data-emoji="🔊" class="emoji-btn p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-xl">🔊</button>
+                        <button type="button" data-emoji="🎤" class="emoji-btn p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 text-xl">🎤</button>
+                        <button type="button" data-emoji="🎧" class="emoji-btn p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 text-xl">🎧</button>
+                        <button type="button" data-emoji="📻" class="emoji-btn p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 text-xl">📻</button>
+                        <button type="button" data-emoji="🎛️" class="emoji-btn p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 text-xl">🎛️</button>
+                        <button type="button" data-emoji="🎵" class="emoji-btn p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 text-xl">🎵</button>
+                    </div>
+                    <input type="hidden" id="selectedCategoryEmoji" value="🔊">
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeAddCategoryModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">បោះបង់</button>
+                    <button type="submit" class="flex-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2.5 rounded-xl text-sm shadow-sm transition">រក្សាទុកប្រភេទ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- MODAL 2: ADD / EDIT PRODUCT (with Image Upload + Full Info) -->
+    <!-- =========================================================== -->
+    <div id="productFormModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                <h3 id="productFormTitle" class="font-bold text-lg flex items-center gap-2">
+                    <span class="text-amber-400">＋</span> បន្ថែមផលិតផលថ្មី (Add New Product)
+                </h3>
+                <button onclick="closeProductFormModal()" class="text-slate-400 hover:text-white p-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form id="productForm" class="p-6 overflow-y-auto space-y-5">
+                <input type="hidden" id="editProductId">
+
+                <!-- Picture Upload & URL Preview Section -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                    <label class="block text-sm font-bold text-slate-800 mb-3">រូបភាពផលិតផល (Product Picture)</label>
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div class="w-32 h-32 rounded-xl bg-white border-2 border-dashed border-slate-300 flex items-center justify-center overflow-hidden shrink-0">
+                            <img id="imagePreview" src="" alt="Preview" class="w-full h-full object-contain hidden">
+                            <div id="imagePlaceholder" class="text-center text-slate-400 text-xs p-2">
+                                <span class="text-2xl block mb-1">🖼️</span>
+                                មើលរូបភាព
+                            </div>
+                        </div>
+                        <div class="flex-1 w-full space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">បង្ហោះរូបភាពពីម៉ាស៊ីន (Upload Image File):</label>
+                                <input id="prodImageFile" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-600 cursor-pointer">
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-slate-400">
+                                <span class="flex-1 h-px bg-slate-200"></span>
+                                <span>ឬ (OR)</span>
+                                <span class="flex-1 h-px bg-slate-200"></span>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">ដាក់តំណភ្ជាប់រូបភាព (Paste Image URL):</label>
+                                <input id="prodImageUrl" type="url" placeholder="https://example.com/speaker.jpg" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Basic Info -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ឈ្មោះផលិតផល (Product Name) *</label>
+                        <input id="prodName" type="text" required placeholder="ឧ. JBL PartyBox 320, Marshall Stanmore III..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ម៉ាក (Brand) *</label>
+                        <input id="prodBrand" type="text" required placeholder="ឧ. JBL, Marshall, Sony, Bose..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ប្រភេទ (Category) *</label>
+                        <select id="prodCategory" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-amber-500">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">តម្លៃ ($) (Price) *</label>
+                        <input id="prodPrice" type="number" step="0.01" min="0" required placeholder="299.00" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ស្ថានភាពស្តុក (Stock Status)</label>
+                        <select id="prodStockStatus" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-amber-500">
+                            <option value="មានក្នុងស្តុក">មានក្នុងស្តុក (In Stock)</option>
+                            <option value="ជិតអស់ស្តុក">ជិតអស់ស្តុក (Low Stock)</option>
+                            <option value="អស់ស្តុក">អស់ស្តុក (Out of Stock)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ការធានា (Warranty)</label>
+                        <input id="prodWarranty" type="text" placeholder="ឧ. 1 Year Official Warranty" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+
+                <!-- Technical Specs -->
+                <div class="pt-3 border-t border-slate-200">
+                    <h4 class="text-sm font-bold text-slate-800 mb-3">លក្ខណៈបច្ចេកទេស (Technical Specifications)</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">កម្លាំងសំឡេង (Power / Watts)</label>
+                            <input id="prodPower" type="text" placeholder="ឧ. 240W RMS" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Frequency Response</label>
+                            <input id="prodFreq" type="text" placeholder="ឧ. 40Hz - 20kHz" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ការតភ្ជាប់ (Connectivity)</label>
+                            <input id="prodConnectivity" type="text" placeholder="ឧ. Bluetooth 5.4, AUX, USB" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ថាមពលថ្ម (Battery Life)</label>
+                            <input id="prodBattery" type="text" placeholder="ឧ. Up to 18 Hours" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ការពារទឹក (Waterproof)</label>
+                            <input id="prodWaterproof" type="text" placeholder="ឧ. IPX4 / IP67" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ទំហំ / ទម្ងន់ (Dim / Weight)</label>
+                            <input id="prodWeight" type="text" placeholder="ឧ. 16.5 kg" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ពណ៌ (Color)</label>
+                            <input id="prodColor" type="text" placeholder="ឧ. Black, Cream, Silver" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Free Gifts & Description -->
+                <div class="grid grid-cols-1 gap-4 pt-3 border-t border-slate-200">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">កាដូថែមជូន (Free Gifts - បំបែកដោយសញ្ញាក្បៀស ,)</label>
+                        <input id="prodGifts" type="text" placeholder="ឧ. ខ្សែ AUX, មីក្រូហ្វូនឥតខ្សែ, កាបូបដាក់ Speaker" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ជម្រើស Upgrade (Upgrade Options - ទម្រង់: ឈ្មោះ:+តម្លៃ, បំបែកដោយ ,)</label>
+                        <input id="prodUpgrades" type="text" placeholder="ឧ. Dual Mic Kit:+45, Extended 2Y Warranty:+30" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ព័ត៌មានលម្អិតបន្ថែម (Full Description)</label>
+                        <textarea id="prodDesc" rows="3" placeholder="សរសេររៀបរាប់ពីគុណភាពសំឡេង ឬចំណុចពិសេសរបស់ Speaker នេះ..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeProductFormModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-xl text-sm transition">បោះបង់</button>
+                    <button type="submit" id="saveProductBtn" class="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-bold py-3 rounded-xl text-sm shadow-md transition">
+                        រក្សាទុកផលិតផល (Save Product)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================================================ -->
+    <!-- MODAL 3: PRODUCT DETAIL MODAL (View/Edit/Delete) -->
+    <!-- ================================================ -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50 shrink-0">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="detailBrand" class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full"></span>
+                        <span id="detailCategory" class="text-[11px] font-semibold text-slate-600 bg-slate-200 px-2.5 py-0.5 rounded-full"></span>
+                    </div>
+                    <h2 id="detailName" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1"></h2>
+                </div>
+                <button onclick="closeDetailModal()" class="p-2 rounded-xl hover:bg-slate-200 text-slate-500 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Left: Large Image + Gifts -->
+                <div>
+                    <div class="bg-slate-100 rounded-2xl p-4 flex items-center justify-center h-64 sm:h-72 mb-4 overflow-hidden border border-slate-200">
+                        <img id="detailImage" src="" alt="Speaker" class="max-h-full max-w-full object-contain">
+                    </div>
+
+                    <div id="detailGiftsBox" class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 hidden">
+                        <h4 class="font-bold text-emerald-800 text-sm mb-2">🎁 កាដូថែមជូន (Free Gifts):</h4>
+                        <ul id="detailGiftsList" class="text-xs sm:text-sm text-emerald-900 space-y-1 list-disc list-inside"></ul>
+                    </div>
+
+                    <div id="detailUpgradesBox" class="bg-amber-50 border border-amber-200 rounded-xl p-4 mt-3 hidden">
+                        <h4 class="font-bold text-amber-900 text-sm mb-2">⚙️ ជម្រើស Upgrade (Upgrade Options):</h4>
+                        <ul id="detailUpgradesList" class="text-xs sm:text-sm text-amber-950 space-y-1 list-disc list-inside"></ul>
+                    </div>
+
+                    <!-- Edit / Delete Controls -->
+                    <div class="flex gap-2.5 mt-4">
+                        <button id="editFromDetailBtn" class="flex-1 flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2.5 rounded-xl border border-slate-300 transition">
+                            ✏️ កែប្រែព័ត៌មាន (Edit)
+                        </button>
+                        <button id="deleteFromDetailBtn" class="flex-1 flex items-center justify-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs py-2.5 rounded-xl border border-rose-200 transition">
+                            🗑️ លុបចោល (Delete)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Price, Specs, Description -->
+                <div class="flex flex-col">
+                    <div class="flex items-baseline gap-3 mb-5">
+                        <span id="detailPrice" class="text-3xl font-extrabold text-rose-600"></span>
+                        <span id="detailStockBadge" class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">មានក្នុងស្តុក</span>
+                    </div>
+
+                    <!-- Specs Table -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden mb-4">
+                        <div class="bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 uppercase">
+                            ព័ត៌មានបច្ចេកទេស (Specifications)
+                        </div>
+                        <div id="detailSpecsTable" class="divide-y divide-slate-100 text-xs sm:text-sm"></div>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-700 uppercase mb-1.5">ការពិពណ៌នា (Description)</h4>
+                        <p id="detailDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Delete Confirmation Modal (No confirm()) -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <div class="text-4xl mb-2">⚠️</div>
+            <h3 class="font-bold text-lg text-slate-900 mb-1">តើអ្នកប្រាកដថាចង់លុប?</h3>
+            <p class="text-sm text-slate-500 mb-5">ផលិតផលនេះនឹងត្រូវដកចេញពីបញ្ជីហាងរបស់អ្នក។</p>
+            <div class="flex gap-3">
+                <button onclick="closeDeleteConfirm()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm">បោះបង់</button>
+                <button id="confirmDeleteActionBtn" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl text-sm">លុបចោល</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[70] bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-medium flex items-center gap-2 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none border border-slate-700">
+        <span class="text-amber-400">✓</span>
+        <span id="toastMsg">ជោគជ័យ!</span>
+    </div>
+
+    <script>
+        // --- Fresh Storage Key (v3) ---
+        const CATALOG_STORAGE_KEY = 'prosound_catalog_v3';
+
+        // --- Placeholder SVG Generator (for products without uploaded photo) ---
+        function makeSpeakerPlaceholder(brand, title, color = '#1e293b') {
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+                <rect width="400" height="300" fill="#f1f5f9"/>
+                <rect x="115" y="45" width="170" height="210" rx="22" fill="${color}" stroke="#0f172a" stroke-width="6"/>
+                <circle cx="200" cy="110" r="32" fill="#334155" stroke="#64748b" stroke-width="5"/>
+                <circle cx="200" cy="110" r="10" fill="#f59e0b"/>
+                <circle cx="200" cy="195" r="46" fill="#334155" stroke="#64748b" stroke-width="6"/>
+                <circle cx="200" cy="195" r="16" fill="#f59e0b"/>
+                <text x="200" y="280" font-family="Inter, sans-serif" font-size="14" font-weight="bold" fill="#475569" text-anchor="middle">${(brand || 'AUDIO').toUpperCase()}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // --- Empty Initial State with ONLY "All" Category ---
+        const DEFAULT_ALL_CATEGORY = { id: 'all', nameKm: 'ទាំងអស់', nameEn: 'All', emoji: '🎵' };
+
+        function getEmptyCatalog() {
+            return {
+                categories: [{ ...DEFAULT_ALL_CATEGORY }],
+                products: []
+            };
+        }
+
+        function normalizeCatalog(raw) {
+            const base = getEmptyCatalog();
+            if (!raw || typeof raw !== 'object') return base;
+
+            const rawCats = Array.isArray(raw.categories) ? raw.categories : [];
+            const seenIds = new Set(['all']);
+            const normalizedCats = [{ ...DEFAULT_ALL_CATEGORY }];
+
+            rawCats.forEach(c => {
+                if (!c || c.id === 'all') return;
+                const nameEn = String(c.nameEn || c.name || '').trim();
+                const nameKm = String(c.nameKm || c.name || nameEn).trim();
+                if (!nameEn && !nameKm) return;
+                const id = String(c.id || (nameEn || nameKm).toLowerCase().replace(/[^a-z0-9\u1780-\u17FF]+/g, '-'));
+                if (seenIds.has(id)) return;
+                seenIds.add(id);
+                normalizedCats.push({
+                    id,
+                    nameKm: nameKm || nameEn,
+                    nameEn: nameEn || nameKm,
+                    emoji: c.emoji || '🔊'
+                });
+            });
+
+            const validCatIds = new Set(normalizedCats.map(c => c.id));
+            const rawProds = Array.isArray(raw.products) ? raw.products : [];
+            const normalizedProds = rawProds.map(p => ({
+                ...p,
+                category: validCatIds.has(p.category) ? p.category : 'all',
+                upgrades: Array.isArray(p.upgrades) ? p.upgrades : []
+            }));
+
+            return { categories: normalizedCats, products: normalizedProds };
+        }
+
+        function loadCatalog() {
+            try {
+                const saved = localStorage.getItem(CATALOG_STORAGE_KEY);
+                if (!saved) return getEmptyCatalog();
+                return normalizeCatalog(JSON.parse(saved));
+            } catch (_) {
+                return getEmptyCatalog();
+            }
+        }
+
+        let catalog = loadCatalog();
+        let categories = catalog.categories;
+        let products = catalog.products;
+
+        let activeCategory = 'all';
+        let selectedBrands = [];
+        let maxPrice = 2000;
+        let searchQuery = '';
+        let sortBy = 'default';
+
+        let uploadedImageDataUrl = '';
+        let activeDetailProductId = null;
+        let pendingDeleteId = null;
+
+        function saveData() {
+            try {
+                categories = normalizeCatalog({ categories, products }).categories;
+                localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify({ categories, products }));
+            } catch (_) {
+                showToast('ទំហំរូបភាពធំពេកសម្រាប់ LocalStorage!');
+            }
+        }
+
+        function formatCategoryLabel(cat) {
+            if (!cat) return 'ទាំងអស់ (All)';
+            if (cat.id === 'all') return `${cat.emoji || '🎵'} ទាំងអស់ (All)`;
+            if (cat.nameKm && cat.nameEn && cat.nameKm !== cat.nameEn) {
+                return `${cat.emoji || '🔊'} ${cat.nameKm} (${cat.nameEn})`;
+            }
+            return `${cat.emoji || '🔊'} ${cat.nameKm || cat.nameEn}`;
+        }
+
+        function renderCategories() {
+            const topNav = document.getElementById('topCategoryNav');
+            const sidebarList = document.getElementById('sidebarCategoryList');
+
+            if (topNav) {
+                topNav.innerHTML = categories.map(cat => {
+                    const isActive = activeCategory === cat.id;
+                    return `<button type="button" onclick="selectCategory('${cat.id}')" class="px-3.5 py-1.5 rounded-lg transition ${isActive ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white'}">${formatCategoryLabel(cat)}</button>`;
+                }).join('');
+            }
+
+            if (sidebarList) {
+                sidebarList.innerHTML = categories.map(cat => {
+                    const isActive = activeCategory === cat.id;
+                    const count = cat.id === 'all'
+                        ? products.length
+                        : products.filter(p => p.category === cat.id).length;
+                    const deleteBtn = cat.id === 'all'
+                        ? ''
+                        : `<button type="button" onclick="deleteCategory('${cat.id}')" title="Delete category" class="text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded text-xs font-bold">✕</button>`;
+                    return `
+                        <div class="flex items-center justify-between gap-1 rounded-xl ${isActive ? 'bg-amber-50 border border-amber-300 text-amber-900 font-bold' : 'hover:bg-slate-50 text-slate-700'} px-2.5 py-1.5">
+                            <button type="button" onclick="selectCategory('${cat.id}')" class="flex-1 text-left truncate text-xs sm:text-sm">${formatCategoryLabel(cat)}</button>
+                            <span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${count}</span>
+                            ${deleteBtn}
+                        </div>`;
+                }).join('');
+            }
+        }
+
+        function selectCategory(catId) {
+            activeCategory = categories.some(c => c.id === catId) ? catId : 'all';
+            renderCategories();
+            renderProducts();
+        }
+
+        function deleteCategory(catId) {
+            if (catId === 'all') {
+                showToast('មិនអាចលុបប្រភេទ "All" បានទេ។');
+                return;
+            }
+            categories = categories.filter(c => c.id !== catId);
+            products = products.map(p => (p.category === catId ? { ...p, category: 'all' } : p));
+            if (activeCategory === catId) activeCategory = 'all';
+            saveData();
+            renderAll();
+            showToast('បានលុបប្រភេទជោគជ័យ!');
+        }
+
+        function populateProductCategoryDropdown() {
+            const select = document.getElementById('prodCategory');
+            if (!select) return;
+            const currentVal = select.value;
+            select.innerHTML = categories.map(cat =>
+                `<option value="${cat.id}">${formatCategoryLabel(cat)}</option>`
+            ).join('');
+            if (currentVal && categories.some(c => c.id === currentVal)) {
+                select.value = currentVal;
+            } else {
+                select.value = 'all';
+            }
+        }
+
+        function renderBrandFilters() {
+            const brandBox = document.getElementById('brandFilters');
+            if (!brandBox) return;
+            const brands = [...new Set(products.map(p => (p.brand || '').trim()).filter(Boolean))].sort();
+            if (brands.length === 0) {
+                brandBox.innerHTML = '<p class="text-xs text-slate-400">មិនទាន់មានម៉ាកផលិតផលទេ។</p>';
+                return;
+            }
+            brandBox.innerHTML = brands.map(brand => {
+                const checked = selectedBrands.includes(brand) ? 'checked' : '';
+                return `
+                    <label class="flex items-center gap-2 cursor-pointer text-slate-700">
+                        <input type="checkbox" ${checked} onchange="toggleBrandFilter('${brand.replace(/'/g, "\\'")}')" class="rounded border-slate-300 text-amber-500 focus:ring-amber-500">
+                        <span class="truncate">${brand}</span>
+                    </label>`;
+            }).join('');
+        }
+
+        function toggleBrandFilter(brand) {
+            if (selectedBrands.includes(brand)) {
+                selectedBrands = selectedBrands.filter(b => b !== brand);
+            } else {
+                selectedBrands.push(brand);
+            }
+            renderProducts();
+        }
+
+        function renderAll() {
+            document.getElementById('totalProductsStat').textContent = products.length;
+            document.getElementById('totalCategoriesStat').textContent = categories.length;
+            renderCategories();
+            renderBrandFilters();
+            renderProducts();
+            populateProductCategoryDropdown();
+        }
+
+        function resetToEmptyCatalog() {
+            localStorage.removeItem(CATALOG_STORAGE_KEY);
+            const empty = getEmptyCatalog();
+            categories = empty.categories;
+            products = empty.products;
+            activeCategory = 'all';
+            selectedBrands = [];
+            saveData();
+            renderAll();
+            showToast('បានកំណត់ហាងទៅជាទទេស្អាត (មានតែប្រភេទ All)!');
+        }
+
+        function exportCatalogJson() {
+            const payload = { categories, products, exportedAt: new Date().toISOString() };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'prosound-catalog-v3.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('បានទាញយកឯកសារ JSON រួចរាល់!');
+        }
+
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    const normalized = normalizeCatalog(parsed);
+                    categories = normalized.categories;
+                    products = normalized.products;
+                    activeCategory = 'all';
+                    selectedBrands = [];
+                    saveData();
+                    renderAll();
+                    showToast('បាននាំចូលទិន្នន័យ JSON ជោគជ័យ!');
+                } catch (_) {
+                    showToast('មិនអាចអានឯកសារ JSON បានទេ!');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
+
+        // --- Add Category Modal Logic (Khmer + English + Deduplication + Feedback) ---
+        function setCategoryFeedback(message, isError = false) {
+            let box = document.getElementById('categoryFeedbackMsg');
+            if (!box) {
+                const form = document.getElementById('addCategoryForm');
+                box = document.createElement('div');
+                box.id = 'categoryFeedbackMsg';
+                box.className = 'text-xs font-semibold px-3 py-2 rounded-xl hidden';
+                form.insertBefore(box, form.firstChild);
+            }
+            box.textContent = message;
+            box.className = `text-xs font-semibold px-3 py-2 rounded-xl ${isError ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}`;
+        }
+
+        function openAddCategoryModal() {
+            const box = document.getElementById('categoryFeedbackMsg');
+            if (box) box.classList.add('hidden');
+            document.getElementById('addCategoryModal').classList.remove('hidden');
+            document.getElementById('addCategoryModal').classList.add('flex');
+            document.getElementById('newCategoryName').focus();
+        }
+
+        function closeAddCategoryModal() {
+            document.getElementById('addCategoryModal').classList.add('hidden');
+            document.getElementById('addCategoryModal').classList.remove('flex');
+            document.getElementById('addCategoryForm').reset();
+            const box = document.getElementById('categoryFeedbackMsg');
+            if (box) box.classList.add('hidden');
+        }
+
+        document.getElementById('openAddCategoryBtn').addEventListener('click', openAddCategoryModal);
+
+        document.querySelectorAll('.emoji-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.emoji-btn').forEach(b => {
+                    b.classList.remove('border-2', 'border-amber-500', 'bg-amber-50');
+                    b.classList.add('border', 'border-slate-200');
+                });
+                btn.classList.add('border-2', 'border-amber-500', 'bg-amber-50');
+                btn.classList.remove('border-slate-200');
+                document.getElementById('selectedCategoryEmoji').value = btn.dataset.emoji;
+            });
+        });
+
+        document.getElementById('addCategoryForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rawInput = document.getElementById('newCategoryName').value.trim();
+            const emoji = document.getElementById('selectedCategoryEmoji').value || '🔊';
+            if (!rawInput) {
+                setCategoryFeedback('សូមបញ្ចូលឈ្មោះប្រភេទជាភាសាខ្មែរ ឬអង់គ្លេស។', true);
+                return;
+            }
+
+            // Support optional "Khmer / English" or "Khmer (English)" input
+            let nameKm = rawInput;
+            let nameEn = rawInput;
+            const parenMatch = rawInput.match(/^(.+?)\s*\((.+?)\)$/);
+            if (parenMatch) {
+                nameKm = parenMatch[1].trim();
+                nameEn = parenMatch[2].trim();
+            } else if (rawInput.includes('/')) {
+                const parts = rawInput.split('/').map(s => s.trim()).filter(Boolean);
+                if (parts.length >= 2) {
+                    nameKm = parts[0];
+                    nameEn = parts[1];
+                }
+            }
+
+            const normLower = rawInput.toLowerCase();
+            const isDuplicate = categories.some(c =>
+                c.id === 'all' && (normLower === 'all' || normLower === 'ទាំងអស់') ||
+                (c.nameEn && c.nameEn.toLowerCase() === nameEn.toLowerCase()) ||
+                (c.nameKm && c.nameKm.toLowerCase() === nameKm.toLowerCase())
+            );
+            if (isDuplicate) {
+                setCategoryFeedback('ប្រភេទនេះមានរួចហើយ (មិនអាចស្ទួន ឬជាន់ "All" បានទេ)។', true);
+                return;
+            }
+
+            const slugBase = nameEn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cat';
+            const id = `${slugBase}-${Date.now().toString().slice(-4)}`;
+
+            categories.push({ id, nameKm, nameEn, emoji });
+            activeCategory = id;
+            saveData();
+            renderAll();
+            setCategoryFeedback(`បានបន្ថែមប្រភេទ "${formatCategoryLabel({ id, nameKm, nameEn, emoji })}" ជោគជ័យ!`, false);
+            showToast(`បានបន្ថែមប្រភេទ "${nameEn}" ជោគជ័យ!`);
+            setTimeout(() => closeAddCategoryModal(), 350);
+        });
+
+        function parseUpgradesInput(raw) {
+            if (!raw || !raw.trim()) return [];
+            return raw.split(',').map(item => {
+                const part = item.trim();
+                if (!part) return null;
+                const [labelPart, pricePart] = part.split(':').map(s => s.trim());
+                const price = pricePart ? parseFloat(pricePart.replace(/[^0-9.-]/g, '')) || 0 : 0;
+                return { label: labelPart, price };
+            }).filter(Boolean);
+        }
+
+        // --- Persistence ---
+        function saveData() {
+            try {
+                categories = normalizeCatalog({ categories, products }).categories;
+                localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify({ categories, products }));
+            } catch (err) {
+                showToast('ទំហំរូបភាពធំពេកសម្រាប់ LocalStorage!');
+            }
+        }
+
+        // --- Render Everything ---
+        function renderAll() {
+            document.getElementById('totalProductsStat').textContent = products.length;
+            document.getElementById('totalCategoriesStat').textContent = categories.length;
+            renderCategories();
+            renderBrandFilters();
+            renderProducts();
+            populateProductCategoryDropdown();
+        }
+
+        function resetToEmptyCatalog() {
+            localStorage.removeItem(CATALOG_STORAGE_KEY);
+            const empty = getEmptyCatalog();
+            categories = empty.categories;
+            products = empty.products;
+            activeCategory = 'all';
+            selectedBrands = [];
+            saveData();
+            renderAll();
+            showToast('បានកំណត់ហាងទៅជាទទេស្អាត (មានតែប្រភេទ All)!');
+        }
+
+        function exportCatalogJson() {
+            const payload = { categories, products, exportedAt: new Date().toISOString() };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'prosound-catalog-v3.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('បានទាញយកឯកសារ JSON រួចរាល់!');
+        }
+
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    const normalized = normalizeCatalog(parsed);
+                    categories = normalized.categories;
+                    products = normalized.products;
+                    activeCategory = 'all';
+                    selectedBrands = [];
+                    saveData();
+                    renderAll();
+                    showToast('បាននាំចូលទិន្នន័យ JSON ជោគជ័យ!');
+                } catch (_) {
+                    showToast('មិនអាចអានឯកសារ JSON បានទេ!');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
+
+        // --- Render Products Grid ---
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultsCount = document.getElementById('resultsCount');
+
+            let filtered = products.filter(p => {
+                const matchCat = activeCategory === 'all' || p.category === activeCategory;
+                const matchBrand = selectedBrands.length === 0 || selectedBrands.includes(p.brand);
+                const matchPrice = Number(p.price) <= maxPrice;
+                const q = searchQuery.toLowerCase().trim();
+                const catObj = categories.find(c => c.id === p.category);
+                const catName = catObj ? catObj.name.toLowerCase() : '';
+                const matchSearch = !q ||
+                    p.name.toLowerCase().includes(q) ||
+                    p.brand.toLowerCase().includes(q) ||
+                    catName.includes(q) ||
+                    (p.power && p.power.toLowerCase().includes(q)) ||
+                    (p.connectivity && p.connectivity.toLowerCase().includes(q));
+                return matchCat && matchBrand && matchPrice && matchSearch;
+            });
+
+            if (sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            if (sortBy === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            if (sortBy === 'name-asc') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+            resultsCount.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => {
+                const catObj = categories.find(c => c.id === p.category);
+                const catLabel = catObj ? `${catObj.emoji} ${catObj.name}` : p.category;
+                const imgSrc = p.image || makeSpeakerPlaceholder(p.brand || 'AUDIO', p.name);
+
+                return `
+                <article class="product-card bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 flex flex-col">
+                    <div class="relative bg-slate-100 rounded-xl h-48 mb-3.5 flex items-center justify-center overflow-hidden cursor-pointer border border-slate-100" onclick="openDetailModal('${p.id}')">
+                        <img src="${imgSrc}" alt="${p.name}" class="w-full h-full object-contain p-2 product-card-img" onerror="this.src='${makeSpeakerPlaceholder(p.brand || 'AUDIO', p.name)}'">
+                        <span class="absolute top-2.5 left-2.5 bg-slate-900/85 backdrop-blur text-amber-400 text-[10px] font-bold px-2.5 py-1 rounded-full">
+                            ${p.brand}
+                        </span>
+                    </div>
+
+                    <div class="flex-1 flex flex-col">
+                        <span class="text-[11px] font-semibold text-cyan-700 mb-0.5 truncate">${catLabel}</span>
+                        <h3 class="font-extrabold text-slate-900 text-base leading-snug mb-2 line-clamp-2 cursor-pointer hover:text-amber-600 transition" onclick="openDetailModal('${p.id}')">${p.name}</h3>
+                        
+                        <div class="flex flex-wrap gap-1.5 mb-3 text-[11px]">
+                            ${p.power ? `<span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-medium">⚡ ${p.power}</span>` : ''}
+                            ${p.connectivity ? `<span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-medium truncate max-w-[160px]">📶 ${p.connectivity.split(',')[0]}</span>` : ''}
+                            ${p.battery ? `<span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-medium">🔋 ${p.battery}</span>` : ''}
+                        </div>
+
+                        <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div class="text-xl font-extrabold text-rose-600">$${Number(p.price).toFixed(2)}</div>
+                            <button onclick="openDetailModal('${p.id}')" class="bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                                មើលព័ត៌មានលម្អិត
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        // --- Add Category Modal Logic ---
+        function openAddCategoryModal() {
+            document.getElementById('addCategoryModal').classList.remove('hidden');
+            document.getElementById('addCategoryModal').classList.add('flex');
+            document.getElementById('newCategoryName').focus();
+        }
+        function closeAddCategoryModal() {
+            document.getElementById('addCategoryModal').classList.add('hidden');
+            document.getElementById('addCategoryModal').classList.remove('flex');
+            document.getElementById('addCategoryForm').reset();
+        }
+
+        document.getElementById('openAddCategoryBtn').addEventListener('click', openAddCategoryModal);
+
+        // Emoji picker
+        document.querySelectorAll('.emoji-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.emoji-btn').forEach(b => {
+                    b.classList.remove('border-2', 'border-amber-500', 'bg-amber-50');
+                    b.classList.add('border', 'border-slate-200');
+                });
+                btn.classList.add('border-2', 'border-amber-500', 'bg-amber-50');
+                btn.classList.remove('border-slate-200');
+                document.getElementById('selectedCategoryEmoji').value = btn.dataset.emoji;
+            });
+        });
+
+        document.getElementById('addCategoryForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('newCategoryName').value.trim();
+            const emoji = document.getElementById('selectedCategoryEmoji').value;
+            if (!name) return;
+
+            const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4);
+            categories.push({ id, name, emoji });
+            saveData();
+            renderAll();
+            closeAddCategoryModal();
+            showToast(`បានបន្ថែមប្រភេទ "${name}" ជោគជ័យ!`);
+        });
+
+        // --- Add / Edit Product Modal Logic ---
+        function openAddProductModal() {
+            uploadedImageDataUrl = '';
+            document.getElementById('productForm').reset();
+            document.getElementById('editProductId').value = '';
+            document.getElementById('productFormTitle').innerHTML = '<span class="text-amber-400">＋</span> បន្ថែមផលិតផលថ្មី (Add New Product)';
+            document.getElementById('saveProductBtn').textContent = 'រក្សាទុកផលិតផល (Save Product)';
+            document.getElementById('imagePreview').classList.add('hidden');
+            document.getElementById('imagePlaceholder').classList.remove('hidden');
+            populateProductCategoryDropdown();
+
+            const modal = document.getElementById('productFormModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openEditProductModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            closeDetailModal();
+
+            uploadedImageDataUrl = p.image || '';
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('productFormTitle').innerHTML = '<span class="text-amber-400">✏️</span> កែប្រែផលិតផល (Edit Product)';
+            document.getElementById('saveProductBtn').textContent = 'រក្សាទុកការកែប្រែ (Update)';
+
+            populateProductCategoryDropdown();
+            document.getElementById('prodName').value = p.name || '';
+            document.getElementById('prodBrand').value = p.brand || '';
+            document.getElementById('prodCategory').value = p.category || 'all';
+            document.getElementById('prodPrice').value = p.price || '';
+            document.getElementById('prodStockStatus').value = p.stockStatus || 'មានក្នុងស្តុក';
+            document.getElementById('prodWarranty').value = p.warranty || '';
+            document.getElementById('prodPower').value = p.power || '';
+            document.getElementById('prodFreq').value = p.freq || '';
+            document.getElementById('prodConnectivity').value = p.connectivity || '';
+            document.getElementById('prodBattery').value = p.battery || '';
+            document.getElementById('prodWaterproof').value = p.waterproof || '';
+            document.getElementById('prodWeight').value = p.weight || '';
+            document.getElementById('prodColor').value = p.color || '';
+            document.getElementById('prodGifts').value = p.gifts || '';
+            document.getElementById('prodUpgrades').value = Array.isArray(p.upgrades)
+                ? p.upgrades.map(u => `${u.label}:+${u.price}`).join(', ')
+                : '';
+            document.getElementById('prodDesc').value = p.description || '';
+            document.getElementById('prodImageUrl').value = (p.image && p.image.startsWith('http')) ? p.image : '';
+
+            if (p.image) {
+                document.getElementById('imagePreview').src = p.image;
+                document.getElementById('imagePreview').classList.remove('hidden');
+                document.getElementById('imagePlaceholder').classList.add('hidden');
+            }
+
+            const modal = document.getElementById('productFormModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductFormModal() {
+            const modal = document.getElementById('productFormModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('openAddProductBtn').addEventListener('click', openAddProductModal);
+
+        // Live Image Upload Reader
+        document.getElementById('prodImageFile').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                uploadedImageDataUrl = ev.target.result;
+                document.getElementById('imagePreview').src = uploadedImageDataUrl;
+                document.getElementById('imagePreview').classList.remove('hidden');
+                document.getElementById('imagePlaceholder').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Live Image URL Preview
+        document.getElementById('prodImageUrl').addEventListener('input', (e) => {
+            const url = e.target.value.trim();
+            if (url) {
+                uploadedImageDataUrl = url;
+                document.getElementById('imagePreview').src = url;
+                document.getElementById('imagePreview').classList.remove('hidden');
+                document.getElementById('imagePlaceholder').classList.add('hidden');
+            }
+        });
+
+        // Submit Add/Edit Product Form
+        document.getElementById('productForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('editProductId').value;
+            const name = document.getElementById('prodName').value.trim();
+            const brand = document.getElementById('prodBrand').value.trim();
+            const urlFallback = document.getElementById('prodImageUrl').value.trim();
+
+            const productData = {
+                id: editId || 'spk-' + Date.now(),
+                name,
+                brand,
+                category: document.getElementById('prodCategory').value || 'all',
+                price: parseFloat(document.getElementById('prodPrice').value) || 0,
+                stockStatus: document.getElementById('prodStockStatus').value || 'មានក្នុងស្តុក',
+                image: uploadedImageDataUrl || urlFallback || makeSpeakerPlaceholder(brand, name),
+                warranty: document.getElementById('prodWarranty').value.trim(),
+                power: document.getElementById('prodPower').value.trim(),
+                freq: document.getElementById('prodFreq').value.trim(),
+                connectivity: document.getElementById('prodConnectivity').value.trim(),
+                battery: document.getElementById('prodBattery').value.trim(),
+                waterproof: document.getElementById('prodWaterproof').value.trim(),
+                weight: document.getElementById('prodWeight').value.trim(),
+                color: document.getElementById('prodColor').value.trim(),
+                gifts: document.getElementById('prodGifts').value.trim(),
+                upgrades: parseUpgradesInput(document.getElementById('prodUpgrades').value),
+                description: document.getElementById('prodDesc').value.trim()
+            };
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id === editId);
+                if (idx !== -1) products[idx] = productData;
+                showToast(`បានកែប្រែ "${name}" ជោគជ័យ!`);
+            } else {
+                products.unshift(productData);
+                showToast(`បានបន្ថែម "${name}" ចូលក្នុងហាងជោគជ័យ!`);
+            }
+
+            saveData();
+            renderAll();
+            closeProductFormModal();
+        });
+
+        // --- Detail Modal Logic ---
+        function openDetailModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            activeDetailProductId = id;
+
+            const catObj = categories.find(c => c.id === p.category);
+            document.getElementById('detailBrand').textContent = p.brand;
+            document.getElementById('detailCategory').textContent = formatCategoryLabel(catObj);
+            document.getElementById('detailName').textContent = p.name;
+            document.getElementById('detailPrice').textContent = `$${Number(p.price).toFixed(2)}`;
+            document.getElementById('detailStockBadge').textContent = p.stockStatus || 'មានក្នុងស្តុក';
+            document.getElementById('detailImage').src = p.image || makeSpeakerPlaceholder(p.brand, p.name);
+            document.getElementById('detailDesc').textContent = p.description || 'មិនមានការពិពណ៌នាបន្ថែមទេ។';
+
+            // Gifts
+            const giftsBox = document.getElementById('detailGiftsBox');
+            const giftsList = document.getElementById('detailGiftsList');
+            if (p.gifts && p.gifts.trim()) {
+                giftsList.innerHTML = p.gifts.split(',').map(g => `<li>${g.trim()}</li>`).join('');
+                giftsBox.classList.remove('hidden');
+            } else {
+                giftsBox.classList.add('hidden');
+            }
+
+            // Upgrades
+            const upgradesBox = document.getElementById('detailUpgradesBox');
+            const upgradesList = document.getElementById('detailUpgradesList');
+            if (Array.isArray(p.upgrades) && p.upgrades.length > 0) {
+                upgradesList.innerHTML = p.upgrades.map(u => `<li>${u.label} (+$${Number(u.price).toFixed(2)})</li>`).join('');
+                upgradesBox.classList.remove('hidden');
+            } else {
+                upgradesBox.classList.add('hidden');
+            }
+
+            // Specs Table
+            const specs = [
+                ['Power / Watts', p.power],
+                ['Frequency Response', p.freq],
+                ['Connectivity', p.connectivity],
+                ['Battery Life', p.battery],
+                ['Waterproof', p.waterproof],
+                ['Weight / Dim', p.weight],
+                ['Color (ពណ៌)', p.color],
+                ['Warranty', p.warranty]
+            ].filter(row => row[1]);
+
+            document.getElementById('detailSpecsTable').innerHTML = specs.length
+                ? specs.map(([k, v]) => `
+                    <div class="grid grid-cols-3 px-4 py-2 odd:bg-white even:bg-slate-50">
+                        <span class="font-bold text-slate-600">${k}</span>
+                        <span class="col-span-2 text-slate-900">${v}</span>
+                    </div>`).join('')
+                : `<div class="px-4 py-3 text-slate-400">មិនទាន់មានទិន្នន័យបច្ចេកទេសទេ។</div>`;
+
+            document.getElementById('editFromDetailBtn').onclick = () => openEditProductModal(p.id);
+            document.getElementById('deleteFromDetailBtn').onclick = () => requestDeleteProduct(p.id);
+
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- Delete Product Confirmation ---
+        function requestDeleteProduct(id) {
+            pendingDeleteId = id;
+            const modal = document.getElementById('deleteConfirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeDeleteConfirm() {
+            pendingDeleteId = null;
+            const modal = document.getElementById('deleteConfirmModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.getElementById('confirmDeleteActionBtn').addEventListener('click', () => {
+            if (!pendingDeleteId) return;
+            products = products.filter(p => p.id !== pendingDeleteId);
+            saveData();
+            closeDeleteConfirm();
+            closeDetailModal();
+            renderAll();
+            showToast('បានលុបផលិតផលជោគជ័យ!');
+        });
+
+        // --- Toast ---
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2800);
+        }
+
+        // --- Global Event Listeners ---
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProducts();
+        });
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            sortBy = e.target.value;
+            renderProducts();
+        });
+        document.getElementById('priceRange').addEventListener('input', (e) => {
+            maxPrice = parseInt(e.target.value, 10);
+            document.getElementById('priceMaxDisplay').textContent = maxPrice >= 2000 ? '$2,000+' : `$${maxPrice.toLocaleString()}`;
+            renderProducts();
+        });
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+            activeCategory = 'all';
+            selectedBrands = [];
+            maxPrice = 2000;
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('priceRange').value = 2000;
+            document.getElementById('priceMaxDisplay').textContent = '$2,000+';
+            renderAll();
+        });
+
+        // Mobile Sidebar Toggle
+        document.getElementById('mobileFilterBtn').addEventListener('click', () => document.getElementById('filterSidebar').classList.toggle('hidden'));
+        document.getElementById('closeMobileFilter').addEventListener('click', () => document.getElementById('filterSidebar').classList.add('hidden'));
+
+        // Initial Render
+        renderAll();
+    </script>
+</body>
+</html>
