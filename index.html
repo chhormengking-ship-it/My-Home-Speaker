@@ -956,10 +956,10 @@
                 const matchPrice = Number(p.price) <= maxPrice;
                 const q = searchQuery.toLowerCase().trim();
                 const catObj = categories.find(c => c.id === p.category);
-                const catName = catObj ? catObj.name.toLowerCase() : '';
+                const catName = catObj ? `${catObj.nameKm || ''} ${catObj.nameEn || ''}`.toLowerCase() : '';
                 const matchSearch = !q ||
-                    p.name.toLowerCase().includes(q) ||
-                    p.brand.toLowerCase().includes(q) ||
+                    (p.name || '').toLowerCase().includes(q) ||
+                    (p.brand || '').toLowerCase().includes(q) ||
                     catName.includes(q) ||
                     (p.power && p.power.toLowerCase().includes(q)) ||
                     (p.connectivity && p.connectivity.toLowerCase().includes(q));
@@ -981,7 +981,7 @@
 
             grid.innerHTML = filtered.map(p => {
                 const catObj = categories.find(c => c.id === p.category);
-                const catLabel = catObj ? `${catObj.emoji} ${catObj.name}` : p.category;
+                const catLabel = catObj ? formatCategoryLabel(catObj) : p.category;
                 const imgSrc = p.image || makeSpeakerPlaceholder(p.brand || 'AUDIO', p.name);
 
                 return `
