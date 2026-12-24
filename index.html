@@ -203,12 +203,13 @@
                         បង្ហាញផលិតផល <span id="resultsCount" class="font-bold text-slate-900">0</span> មុខ
                     </p>
                     <select id="sortSelect" class="bg-white border border-slate-200 text-slate-700 text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500">
-                        <option value="default">តម្រៀប៖ ថ្មីបំផុត (Newest)</option>
+                        <option value="category-letter-num" selected>លំដាប់៖ ប្រភេទ → អក្សរ (A-Z) → លេខ (Category → A-Z → 1-9)</option>
+                        <option value="name-asc">ឈ្មោះ៖ A - Z</option>
+                        <option value="name-desc">ឈ្មោះ៖ Z - A</option>
                         <option value="category-order">ប្រភេទ៖ ពីដំបូង ទៅ ចុងក្រោយ (Category)</option>
                         <option value="price-asc">តម្លៃ៖ ទាប ទៅ ខ្ពស់ (1 - 100)</option>
                         <option value="price-desc">តម្លៃ៖ ខ្ពស់ ទៅ ទាប (100 - 1)</option>
-                        <option value="name-asc">ឈ្មោះ៖ A - Z</option>
-                        <option value="name-desc">ឈ្មោះ៖ Z - A</option>
+                        <option value="default">តម្រៀប៖ ថ្មីបំផុត (Newest)</option>
                     </select>
                 </div>
 
@@ -607,7 +608,7 @@
         let selectedBrands = [];
         let maxPrice = 2000;
         let searchQuery = '';
-        let sortBy = 'default';
+        let sortBy = 'category-letter-num';
 
         let uploadedImageDataUrl = '';
         let activeDetailProductId = null;
@@ -970,15 +971,27 @@
 
             if (sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
             if (sortBy === 'price-desc') filtered.sort((a, b) => b.price - a.price);
-            if (sortBy === 'name-asc') filtered.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-            if (sortBy === 'name-desc') filtered.sort((a, b) => (b.name || '').localeCompare(a.name || ''));
+            if (sortBy === 'name-asc') filtered.sort((a, b) => (a.name || '').localeCompare(b.name || '', undefined, { numeric: true, sensitivity: 'base' }));
+            if (sortBy === 'name-desc') filtered.sort((a, b) => (b.name || '').localeCompare(a.name || '', undefined, { numeric: true, sensitivity: 'base' }));
             if (sortBy === 'category-order') {
                 const catOrderMap = new Map(categories.map((c, idx) => [c.id, idx]));
                 filtered.sort((a, b) => {
                     const orderA = catOrderMap.has(a.category) ? catOrderMap.get(a.category) : 9999;
                     const orderB = catOrderMap.has(b.category) ? catOrderMap.get(b.category) : 9999;
                     if (orderA !== orderB) return orderA - orderB;
-                    return (a.name || '').localeCompare(b.name || '');
+                    return (a.name || '').localeCompare(b.name || '', undefined, { numeric: true, sensitivity: 'base' });
+                });
+            }
+            if (sortBy === 'category-letter-num') {
+                // Sort priority: 1) Category order, 2) Product Name (A-Z with natural number order), 3) Price (low to high)
+                const catOrderMap = new Map(categories.map((c, idx) => [c.id, idx]));
+                filtered.sort((a, b) => {
+                    const orderA = catOrderMap.has(a.category) ? catOrderMap.get(a.category) : 9999;
+                    const orderB = catOrderMap.has(b.category) ? catOrderMap.get(b.category) : 9999;
+                    if (orderA !== orderB) return orderA - orderB;
+                    const nameCmp = (a.name || '').localeCompare(b.name || '', undefined, { numeric: true, sensitivity: 'base' });
+                    if (nameCmp !== 0) return nameCmp;
+                    return (Number(a.price) || 0) - (Number(b.price) || 0);
                 });
             }
 
